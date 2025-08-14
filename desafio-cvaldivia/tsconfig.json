@@ -3,5 +3,17 @@
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
-  ]
+  ],
+  // "compilerOptions": {
+  //   "target": "ESNext",
+  //   "strict": true,
+  //   "sourceMap": true,
+  //   "allowJs": true,
+  //   "removeComments": true,
+  //   "noImplicitReturns": true,
+  //   "outDir": "dist", 
+  //   "composite": true
+  // },
+  // "exclude": ["node_modules"]
 }
+
