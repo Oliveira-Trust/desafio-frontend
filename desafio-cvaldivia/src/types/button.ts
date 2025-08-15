@@ -4,4 +4,5 @@ export interface ButtonProps {
   color: string;
   border: boolean;
   text: string;
+  onClick: () => void;
 }
