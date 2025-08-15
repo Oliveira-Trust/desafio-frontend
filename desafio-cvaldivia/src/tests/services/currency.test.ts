@@ -1,4 +1,4 @@
-import { CurrencyService } from "../services/currency";
+import { CurrencyService } from "../../services/currency";
 import { describe, it , expect, vi, beforeEach, afterEach } from 'vitest';
 
 const mockCurrency = {
@@ -27,7 +27,7 @@ describe('Currency Service', () => {
   })
 
   it('#getCurrencyConversion should fetch conversion', async () => {
-    // @ts-ignore
+    // @ts-expect-error(500)
     fetch.mockResolvedValueOnce({ json: () => Promise.resolve(mockCurrency)});
 
     const result = await CurrencyService.getCurrencyConversion('BRL');

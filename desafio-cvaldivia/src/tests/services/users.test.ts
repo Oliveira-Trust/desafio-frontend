@@ -1,4 +1,4 @@
-import { UsersService } from '../services/users';
+import { UsersService } from '../../services/users';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const mockUser = { id: 10, nome: 'Lolote', sobrenome: 'Flor', email: 'lolote@gmail.com', endereco: 'Rua Visconde de Piraja, 8', data_nascimento: '1991-08-28T02:38:40Z', data_abertura: '2025-08-14T09:43:40Z', valor_carteira: 9.3434323, endereco_carteira: '9GVjkqz9uBAMQXSCeNKUu9ZSMsm99MXV9p'}
@@ -13,7 +13,7 @@ describe('Users Service', () => {
   })
 
   it('#getUsers should fetch all users', async () => {
-    // @ts-ignore
+    // @ts-expect-error(500)
     fetch.mockResolvedValueOnce({ json: () => Promise.resolve(mockUser)});
 
     const result = await UsersService.getUsers();
@@ -23,7 +23,7 @@ describe('Users Service', () => {
   });
 
   it('#getUser should fetch a single user', async () => {
-    // @ts-ignore
+    // @ts-expect-error(500)
     fetch.mockResolvedValueOnce({ json: () => Promise.resolve(mockUser)});
 
     const result = await UsersService.getUser(1);
@@ -33,7 +33,7 @@ describe('Users Service', () => {
   });
 
   it('#createUser should POST a new user', async () => {
-    // @ts-ignore
+    // @ts-expect-error(500)
     fetch.mockResolvedValueOnce({ json: () => Promise.resolve(mockUser)});
 
     const userData = { nome: 'Lolote'};
@@ -51,7 +51,7 @@ describe('Users Service', () => {
   })
 
   it('#updateUser should PATCH a user', async () => {
-    // @ts-ignore
+    // @ts-expect-error(500)
     fetch.mockResolvedValueOnce({ json: () => Promise.resolve(mockUser)});
 
     const userData = { nome: 'Joao' };
@@ -69,7 +69,7 @@ describe('Users Service', () => {
   });
 
   it('#deleteUser should delete a user', async () => {
-    // @ts-ignore
+    // @ts-expect-error(500)
     fetch.mockResolvedValueOnce({ json: () => Promise.resolve(mockUser)});
 
     const result = await UsersService.deleteUser(1);
