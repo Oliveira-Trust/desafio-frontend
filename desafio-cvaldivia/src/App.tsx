@@ -1,9 +1,11 @@
-import { GET_USER } from "./services/users"
+import Dashboard from "./pages/Dashboard"
 
 function App() {
 
-  return <h1 className='text-azul text-4xl'>Hello World</h1>
+  return (
+    <Dashboard />
+  )
   
 }
 
-export default App
+export default App;
