@@ -1,0 +1,84 @@
+/* imports */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+@import "tailwindcss";
+
+
+/* Light CSS Reset */
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+/* Set box-sizing globally */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Remove list styles */
+ol, ul {
+  list-style: none;
+}
+
+/* Remove quotes from blockquotes and q */
+blockquote, q {
+  quotes: none;
+}
+blockquote::before, blockquote::after,
+q::before, q::after {
+  content: '';
+  content: none;
+}
+
+/* Set base line-height */
+body {
+  line-height: 1.5;
+  background: #fff;
+  color: #222;
+  font-family: var(--font-family);
+}
+
+/* Remove default link styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* variables */
+
+@theme {
+  /* colors */
+  --color-cinza: #F5F6F8;
+  --color-azul: #007BFF;
+  --color-texto: #3A3A3A;
+  --color-vermelho: #E22899;
+  
+  --font-family: 'Source Sans 3', 'sans-serif';
+
+}
+/* components */
+
+@layer components {
+  .pad {
+    @apply py-16 px-8;
+  }
+
+  .mag {
+    @apply m-16
+  }
+}
