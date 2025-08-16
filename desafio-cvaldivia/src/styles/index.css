@@ -36,13 +36,20 @@ body {
 /* components */
 
 @layer components {
+  /* dashboard page */
 
   .dashboard {
     @apply max-w-full w-full bg-cinza h-screen;
   }
 
+  .content {
+    @apply py-10 px-2 mx-auto w-4/5;
+  }
+
+  /* navbar component */
+
   .navbar {
-    @apply flex justify-between bg-white px-36 py-4;
+    @apply flex justify-between bg-white px-32 py-4;
   }
 
   .navbar-user {
@@ -51,6 +58,16 @@ body {
 
   .navbar-item {
     @apply mx-1
+  }
+
+  /* header component */
+
+  .header {
+    @apply flex items-center justify-between;
+  }
+
+  .H2Bold {
+    @apply font-bold text-texto text-[1.65rem];
   }
 
 }
