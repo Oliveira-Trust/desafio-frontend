@@ -3,7 +3,6 @@ import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
 import {describe, it, expect, vi } from 'vitest';
 import Header from '../../components/Header';
-import { ButtonProps } from '../../types/button';
 
 describe('Header', () => {
   it('renders title correctly', () => {
