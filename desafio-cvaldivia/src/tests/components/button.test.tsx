@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
-import Button from '../../components/Button/Button';
+import Button from '../../components/Button';
 import { describe, expect, it, vi } from 'vitest';
 
 describe('Button component', () => {
