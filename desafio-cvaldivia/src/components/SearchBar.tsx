@@ -1,4 +1,5 @@
-import Search from '../assets/search.svg';
+// import Search from '../assets/search.svg';
+import { ReactComponent as Search } from '../assets/search.svg'
 
 const SearchBar = () => {
 
@@ -17,7 +18,7 @@ const SearchBar = () => {
       <label htmlFor="email" className="visually-hidden">E-mail</label>
       <input type="text" name="email" id="email" placeholder="E-mail" className="input" />
 
-      <button className="btn-search" onClick={handleSearch}><img src={Search} alt="lupa de busca"/>Buscar</button>
+      <button className="btn-search" onClick={handleSearch}><Search />Buscar</button>
     </div>
   )
 }

@@ -1,8 +1,10 @@
 import Button from "./Button"
 import { userInterface } from "../types/user";
+import { ReactComponent as Pencil } from '../assets/pencil.svg';
+import { ReactComponent as Bin } from '../assets/bin.svg';
 
-import Pencil from '../assets/pencil.svg';
-import Bin from '../assets/bin.svg';
+// import Pencil from '../assets/pencil.svg';
+// import Bin from '../assets/bin.svg';
 import { UsersService } from "../services/users";
 
 const Table = ({users}: { users: userInterface[] | null }) => {
@@ -36,8 +38,8 @@ const Table = ({users}: { users: userInterface[] | null }) => {
                 <td className="table-item">{user.email}</td>
                 <td className="table-item">{user.valor_carteira}</td>
                 <td className="table-item actions">
-                  <img src={Pencil} alt="" onClick={() => {}} />
-                  <img src={Bin} alt="" onClick={() => UsersService.deleteUser(parseInt(user.id))} />
+                  <Pencil onClick={() => {}} />
+                  <Bin />
                 </td>
               </tr>
             )

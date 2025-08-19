@@ -133,5 +133,15 @@ body {
     @apply flex items-center justify-end;
   }
 
+  /* modal */
+
+  .modal {
+    @apply py-4 px-8 bg-white shadow-dashboard;
+  }
+
+  .modal-icon {
+    @apply text-vermelho;
+  }
+
 }
 
