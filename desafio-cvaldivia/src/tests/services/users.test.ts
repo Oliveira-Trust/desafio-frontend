@@ -18,7 +18,7 @@ describe('Users Service', () => {
 
     const result = await UsersService.getUsers();
 
-    expect(fetch).toHaveBeenCalledWith('http://localhost:3000/users');
+    expect(fetch).toHaveBeenCalledWith('http://localhost:3000/users?_page=5&limit=10');
     expect(result).toEqual(mockUser);
   });
 

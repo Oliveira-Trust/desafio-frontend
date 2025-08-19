@@ -1,12 +1,12 @@
-import { userInterface } from "../types/user";
+import { userInterface, userPagination } from "../types/user";
 
 export const API_URL= 'http://localhost:3000'
 
 export class UsersService {
 
   // GET all users
-  static async getUsers(): Promise<userInterface> {
-    const url = `${API_URL}/users`;
+  static async getUsers(): Promise<userPagination> {
+    const url = `${API_URL}/users?_page=5&limit=10`;
 
     try {
       const response = await fetch(url);

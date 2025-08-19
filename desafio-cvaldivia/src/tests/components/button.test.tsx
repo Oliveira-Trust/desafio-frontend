@@ -19,7 +19,7 @@ describe('Button component', () => {
     expect(button).toHaveClass('btn-base');
     expect(button).toHaveClass('bg-azul');
     expect(button).toHaveClass('text-white');
-    expect(button).toHaveClass('btn-border');
+    expect(button).toHaveClass('border');
   })
 
   it('does not have border class when border is false', () => {

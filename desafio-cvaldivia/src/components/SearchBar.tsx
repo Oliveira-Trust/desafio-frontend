@@ -7,7 +7,7 @@ const SearchBar = () => {
   }
 
   return (
-    <div className="searchbar">
+    <div className="searchbar custom-shadow">
       <label htmlFor="nome" className="visually-hidden">Nome</label>
       <input type="text" name="nome" id="nome" placeholder="Nome" className="input" />
 
