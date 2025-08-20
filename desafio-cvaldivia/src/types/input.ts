@@ -3,9 +3,9 @@ export interface InputProps {
   placeholder: string;
   label: string;
   type: string;
-  name: string;
   value: string;
-  onChange: () => void;
-  error: string;
-  onBlur: () => void;
+  classname?: string;
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  error?: string | null;
+  onBlur: (event: React.FocusEvent<HTMLInputElement>) => void;
 }
