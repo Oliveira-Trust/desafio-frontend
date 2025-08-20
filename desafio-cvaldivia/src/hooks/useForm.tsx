@@ -3,7 +3,7 @@ import Validation from '../types/validations';
 
 const validations: Validation = {
   email: {
-    regex: /(.+)@\w+\.(com)?\.?\w{2}?/i,
+    regex: /(.+)@{1}\w+\.(com)?\.?\w{2}?/i,
     message: 'Email inválido'
   },
   nome: {
@@ -25,10 +25,11 @@ const useForm = (type: string) => {
   const [error, setError] = React.useState<string | null>(null);
 
   function validates(value: string) {
+    if (type === undefined) return true;
     if (value.length === 0) {
       setError('Campo obrigatório');
       return false;
-    } else if (validations[type].regex.test(value)) {
+    } else if ( validations[type] && !validations[type].regex.test(value)) {
       setError(validations[type].message);
       return false;
     } else {
