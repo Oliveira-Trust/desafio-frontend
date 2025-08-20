@@ -1,15 +1,15 @@
 import { InputProps } from "../../types/input";
 import React from 'react';
 
-const Input = ({ id, placeholder, label, type, value, onChange, error, onBlur }: InputProps) => {
+const Input = ({ id, placeholder, classname, label, type, value, onChange, error, onBlur }: InputProps) => {
   
 
   return (
     <div className="input-container">
-      <label htmlFor={id}>{label}</label>
+      <label className={`input-label ${placeholder.length > 0 && 'visually hidden'}`} htmlFor={id}>{label}</label>
       <input
         placeholder={placeholder}
-        className="input"
+        className={`input ${classname}`}
         type={type}
         id={id}
         name={id}
