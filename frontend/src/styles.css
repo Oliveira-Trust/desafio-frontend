@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: light; }
+body { @apply bg-slate-100 text-text-primary; }
+.card { @apply bg-white rounded-xl shadow-card border border-slate-200; }
+.btn { @apply inline-flex items-center justify-center rounded-md text-sm font-medium; }
+.btn-primary { @apply btn bg-brand-blue text-white hover:opacity-95 px-4 py-2; }
+.btn-outline { @apply btn border border-slate-300 text-text-primary bg-white hover:bg-slate-50 px-3 py-2; }
+.input { @apply border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/30; }
+.table { @apply min-w-full; }
+.th { @apply px-4 py-2 text-left text-sm font-medium text-text-muted; }
+.td { @apply px-4 py-2 text-sm; }
+.icon-btn { @apply p-2 rounded hover:bg-slate-100; }
+.badge-page { @apply min-w-[32px] h-8 px-2 inline-flex items-center justify-center rounded border; }
+.badge-page-active { @apply bg-brand-blue text-white border-brand-blue; }
+.badge-page-idle { @apply bg-white text-text-primary border-slate-300; }
