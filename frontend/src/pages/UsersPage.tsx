@@ -6,8 +6,8 @@ import Filters from "../components/Filters";
 import Table from "../components/Table";
 import Pagination from "../components/Pagination";
 import WalletModal from "../components/WalletModal";
-import UserModal from "../components/UserModal";
-import ConfirmDialog from "../components/ConfirmDialog";
+import DeleteModal from "../components/DeleteModal";
+import FooterBar from "../components/FooterBar";
 import { useUI } from "../store/ui";
 
 export default function UsersPage() {
@@ -19,35 +19,28 @@ export default function UsersPage() {
 
   useEffect(() => {
     const h = () => setVersion(v => v + 1);
+    const created = () => { setPage(1); setVersion(v => v + 1); };
     window.addEventListener("data-changed", h);
-    return () => window.removeEventListener("data-changed", h);
+    window.addEventListener("user-created", created);
+    return () => { window.removeEventListener("data-changed", h); window.removeEventListener("user-created", created); };
   }, []);
 
   useEffect(() => { refetch(); }, [page, filters]);
+
+  const pages = Math.max(1, Math.ceil(total / limit));
+  useEffect(() => { if (page > pages) setPage(pages); }, [total]);
 
   return (
     <div className="min-h-screen">
       <HeaderBar />
       <main className="max-w-6xl mx-auto p-6">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold">BTC Carteiras</h1>
-          <TopActions />
-        </div>
-
+        <div className="flex items-center justify-between"><h1 className="text-2xl font-semibold">BTC Carteiras</h1><TopActions /></div>
         <Filters onSearch={(f)=>{ setFilters(f); setPage(1); }} />
-
-        <div className="my-4">
-          <Table users={data} onChanged={()=>refetch()} />
-        </div>
-
-        <div className="my-3">
-          <Pagination page={page} limit={limit} total={total} onPage={setPage} />
-        </div>
+        <div className="my-4"><Table users={data} onChanged={()=>refetch()} total={total} footerRight={<Pagination page={page} limit={limit} total={total} onPage={setPage} />} /></div>
       </main>
-
+      <FooterBar />
       <WalletModal />
-      <UserModal />
-      <ConfirmDialog />
+      <DeleteModal />
     </div>
   );
 }

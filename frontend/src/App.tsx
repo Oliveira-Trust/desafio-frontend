@@ -1,2 +1,1 @@
-import UsersPage from './pages/UsersPage';
-export default function App(){ return <UsersPage/> }
+import UsersPage from './pages/UsersPage'; export default function App(){ return <UsersPage/> }

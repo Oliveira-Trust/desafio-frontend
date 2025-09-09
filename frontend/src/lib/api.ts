@@ -1,18 +1,31 @@
-const BASE = "http://localhost:3004";
-export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, { headers: { "Content-Type": "application/json" }, ...init });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json() as Promise<T>;
+const BASE = (import.meta.env.VITE_API_URL ?? "http://localhost:3004").replace(/\/+$/,"");
+
+/**
+ * Fetch helper (robusto para 204/sem corpo)
+ */
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${BASE}${path}`, {
+    headers: { "Content-Type": "application/json", ...(init.headers || {}) },
+    ...init,
+  });
+
+  if (!res.ok) {
+    const msg = await safeText(res);
+    throw new Error(`HTTP ${res.status} ${res.statusText} - ${msg || "sem corpo"}`);
+  }
+
+  if (res.status === 204) return undefined as unknown as T;
+
+  const txt = await safeText(res);
+  if (!txt) return undefined as unknown as T;
+
+  try {
+    return JSON.parse(txt) as T;
+  } catch {
+    return (txt as unknown) as T;
+  }
 }
-export async function apiWithTotal<T>(path: string) {
-  const res = await fetch(`${BASE}${path}`);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const data = await res.json() as T;
-  const total = Number(res.headers.get("x-total-count") ?? 0);
-  return { data, total };
-}
-export async function getAllUsers<T=any[]>(): Promise<T> {
-  const res = await fetch(`${BASE}/users`);
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+
+async function safeText(res: Response): Promise<string> {
+  try { return await res.clone().text(); } catch { return ""; }
 }

@@ -1,130 +1,181 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useUI } from "../store/ui";
-import { fiatToBtc, btcToFiat } from "../lib/currency";
-import { upsertWallet, updateUser } from "../hooks/useUsers";
+import { fiatToBtc, formatBTC, getBtcPrice } from "../lib/currency";
+import { upsertWallet, updateUser, createUser } from "../hooks/useUsers";
 import { v4 as uuid } from "uuid";
-import type { User } from "../types";
+import type { User, Wallet } from "../types";
 import { getAllUsers } from "../lib/api";
+import { WALLET_EVENT } from '../lib/bus';
+import CurrencyBRLInput from './CurrencyBRLInput';
+import FloatingInput from './FloatingInput';
 
 const schema = z.object({
   userId: z.number().optional(),
-  label: z.string().min(1, "Informe um rótulo"),
-  fiat: z.enum(["BRL","USD","EUR"]),
-  mode: z.enum(["purchaseValue","amountBtc"]),
-  purchaseValue: z.number().nonnegative().optional(),
+  nome: z.string().min(1, "Informe o nome"),
+  sobrenome: z.string().min(1, "Informe o sobrenome"),
+  email: z.string().email("E-mail inválido"),
   amountBtc: z.number().nonnegative().optional(),
 });
 type Form = z.infer<typeof schema>;
 
 export default function WalletModal() {
-  const { walletModal, closeWalletModal } = useUI();
-  const [users, setUsers] = useState<User[]>([]);
-  const hasUser = !!walletModal.user;
+  const [open, setOpen] = useState(false);
+  const [user, setUser] = useState<User | undefined>(undefined);
+  const [wallet, setWallet] = useState<Wallet | undefined>(undefined);
+  const [purchaseValue, setPurchaseValue] = useState<number>(0);
+  const [liveBtc, setLiveBtc] = useState<number>(0);
 
   useEffect(()=>{
-    if (!hasUser) {
-      getAllUsers<User[]>().then(setUsers).catch(console.error);
-    }
-  }, [hasUser]);
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail as { user?:User; wallet?:Wallet };
+      setUser(detail?.user);
+      setWallet(detail?.wallet);
+      setPurchaseValue(0);
+      setOpen(true);
+    };
+    window.addEventListener(WALLET_EVENT, handler as any);
+    return () => window.removeEventListener(WALLET_EVENT, handler as any);
+  }, []);
 
-  if (!walletModal.open) return null;
+  const w = wallet;
+  const isBase = wallet?.id === "__base__";
 
-  const u: User | undefined = walletModal.user;
-  const w = walletModal.wallet;
-
-  const { register, watch, handleSubmit, setValue, formState: { errors } } = useForm<Form>({
+  const { register, watch, handleSubmit, reset } = useForm<Form>({
     resolver: zodResolver(schema),
     defaultValues: {
-      userId: u?.id,
-      label: w?.label ?? "",
-      fiat: (w?.fiat ?? "BRL") as "BRL"|"USD"|"EUR",
-      mode: "purchaseValue",
-      purchaseValue: w?.purchaseValue ?? 0,
-      amountBtc: w?.amount ?? 0,
+      userId: user?.id,
+      nome: user?.nome ?? "",
+      sobrenome: user?.sobrenome ?? "",
+      email: user?.email ?? "",
+      amountBtc: wallet?.amount ?? (user?.valor_carteira ?? 0),
     }
   });
 
-  async function onSubmit(values: Form) {
-    const fiat = values.fiat;
-    let amount = values.amountBtc ?? 0;
-    let purchaseValue = values.purchaseValue ?? 0;
+  useEffect(()=>{
+    reset({
+      userId: user?.id,
+      nome: user?.nome ?? "",
+      sobrenome: user?.sobrenome ?? "",
+      email: user?.email ?? "",
+      amountBtc: wallet?.amount ?? (user?.valor_carteira ?? 0)
+    });
+  }, [user, wallet, reset]);
 
-    if (values.mode === "purchaseValue") {
-      const { amountBtc } = await fiatToBtc(purchaseValue, fiat);
-      amount = amountBtc;
+  useEffect(() => {
+    const amount = (wallet?.amount ?? user?.valor_carteira ?? 0);
+    if (!open) return;
+    (async () => {
+      try {
+        const price = await getBtcPrice("BRL");
+        setPurchaseValue(amount * price);
+        setLiveBtc(amount);
+      } catch {
+        setPurchaseValue(0);
+        setLiveBtc(amount);
+      }
+    })();
+  }, [open, user, w]);
+
+  const debounce = useRef<number | null>(null);
+  useEffect(()=>{
+    if (!open) return;
+    if (debounce.current) window.clearTimeout(debounce.current);
+    debounce.current = window.setTimeout(async () => {
+      try {
+        if (purchaseValue > 0) {
+          const { amountBtc } = await fiatToBtc(purchaseValue, "BRL");
+          setLiveBtc(amountBtc);
+        } else {
+          setLiveBtc(0);
+        }
+      } catch { setLiveBtc(0); }
+    }, 250);
+    return () => { if (debounce.current) window.clearTimeout(debounce.current); }
+  }, [purchaseValue, open]);
+
+  
+async function onSubmit(values: Form) {
+  const isBase = wallet?.id === "__base__";
+
+  // quantidade final em BTC a ser persistida
+  let amount = watch('amountBtc') ?? 0;
+  if (purchaseValue > 0) amount = liveBtc;
+
+  try {
+    if (!user) {
+      // criar
+      await createUser({
+        nome: values.nome,
+        sobrenome: values.sobrenome,
+        email: values.email,
+        valor_carteira: amount,
+        data_abertura: new Date().toISOString(),
+      } as any);
+      window.dispatchEvent(new Event("user-created"));
+      window.dispatchEvent(new Event("users-refetch"));
     } else {
-      const { fiatValue } = await btcToFiat(amount, fiat);
-      purchaseValue = fiatValue;
+      // editar
+      const base: User = {
+        ...user,
+        nome: values.nome,
+        sobrenome: values.sobrenome,
+        email: values.email,
+      };
+
+      if (isBase) {
+        base.valor_carteira = amount;
+        await updateUser(base);
+      } else {
+        const newWallet = {
+          id: wallet?.id ?? Math.random().toString(36).slice(2),
+          label: wallet?.label ?? "Carteira",
+          asset: "BTC",
+          amount,
+          fiat: "BRL",
+          purchaseValue,
+        };
+        const merged = upsertWallet(base, newWallet as any);
+        await updateUser(merged);
+      }
+      window.dispatchEvent(new Event("data-changed"));
+      window.dispatchEvent(new Event("users-refetch"));
     }
-
-    const selectedUser = u ?? users.find(x => x.id === values.userId);
-    if (!selectedUser) return;
-
-    const newWallet = {
-      id: w?.id ?? uuid(),
-      label: watch("label"),
-      asset: "BTC" as const,
-      amount,
-      fiat,
-      purchaseValue
-    };
-
-    const updated = upsertWallet(selectedUser, newWallet);
-    await updateUser(updated);
-    closeWalletModal();
-    window.dispatchEvent(new Event("data-changed"));
+  } catch (err) {
+    console.error("Erro ao salvar:", err);
+  } finally {
+    setOpen(false);
+    setUser(undefined);
+    setWallet(undefined);
   }
+}
+
+if (!open) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-xl p-4 w-full max-w-lg">
-        <h2 className="text-xl font-semibold mb-3">{w? "Editar carteira":"Nova carteira"}</h2>
-        <form className="space-y-3" onSubmit={handleSubmit(onSubmit)}>
-          {!hasUser && (
-            <div>
-              <label className="block text-sm mb-1">Usuário</label>
-              <select className="input w-full" {...register("userId", { valueAsNumber: true })}>
-                <option value="">Selecione um usuário</option>
-                {users.map(u => <option key={u.id} value={u.id}>{u.nome} {u.sobrenome} — {u.email}</option>)}
-              </select>
-            </div>
-          )}
-          <div>
-            <label className="block text-sm mb-1">Rótulo</label>
-            <input className="input w-full" {...register("label")} />
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+      <div className="bg-white rounded-lg w-full max-w-3xl">
+        <div className="px-8 py-6 border-b">
+          <h2 className="text-2xl font-semibold">{!user ? "Adicionar Carteira" : "Editar Carteira"}</h2>
+        </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="px-8 py-6 space-y-4">
+          <div className="grid grid-cols-1 gap-3">
+            <FloatingInput label="Nome" placeholder="Nome" {...register('nome')} />
+            <FloatingInput label="Sobrenome" placeholder="Sobrenome" {...register('sobrenome')} />
+            <FloatingInput label="E-mail" placeholder="E-mail" {...register('email')} />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] md:items-center gap-6">
             <div>
-              <label className="block text-sm mb-1">Moeda destino</label>
-              <select className="input w-full" {...register("fiat")}>
-                <option value="BRL">BRL</option><option value="USD">USD</option><option value="EUR">EUR</option>
-              </select>
+              <CurrencyBRLInput value={purchaseValue} onValueChange={setPurchaseValue} label="Valor de compra" />
             </div>
-            <div>
-              <label className="block text-sm mb-1">Modo de entrada</label>
-              <select className="input w-full" {...register("mode")}>
-                <option value="purchaseValue">Informar valor (fiat)</option>
-                <option value="amountBtc">Informar quantidade (BTC)</option>
-              </select>
-            </div>
+            <div className="text-xl font-semibold text-center md:text-left">BTC { formatBTC(liveBtc) }</div>
           </div>
-          {watch("mode")==="purchaseValue" ? (
-            <div>
-              <label className="block text-sm mb-1">Valor pago ({watch("fiat")})</label>
-              <input type="number" step="0.01" className="input w-full" {...register("purchaseValue", { valueAsNumber: true })} />
-            </div>
-          ) : (
-            <div>
-              <label className="block text-sm mb-1">Quantidade BTC</label>
-              <input type="number" step="0.00000001" className="input w-full" {...register("amountBtc", { valueAsNumber: true })} />
-            </div>
-          )}
-          <div className="flex justify-end gap-2 pt-2">
-            <button type="button" className="btn-outline" onClick={closeWalletModal}>Cancelar</button>
-            <button type="submit" className="btn-primary">Salvar</button>
+
+          <div className="flex justify-end gap-3 pt-2">
+            <button type="button" className="btn-outline" onClick={()=>setOpen(false)}>Cancelar</button>
+            <button type="submit" className="btn-primary">{!user ? "Adicionar" : "Salvar"}</button>
           </div>
         </form>
       </div>
