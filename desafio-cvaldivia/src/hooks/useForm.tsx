@@ -20,11 +20,11 @@ const validations: Validation = {
   }
 };
 
-const useForm = (type: string) => {
-  const [value, setValue] = React.useState('');
+const useForm = (type: string, defaultValue = '') => {
+  const [value, setValue] = React.useState(defaultValue);
   const [error, setError] = React.useState<string | null>(null);
 
-  function validates(value: string) {
+  function validates(value: string): boolean {
     if (type === undefined) return true;
     if (value.length === 0) {
       setError('Campo obrigatório');
@@ -38,7 +38,7 @@ const useForm = (type: string) => {
     }
   }
 
-  function onChange(event: ChangeEvent<HTMLInputElement>) {
+  function onChange(event: ChangeEvent<HTMLInputElement>): void {
     if(error) {
       validates(event.target.value);
     }

@@ -1,15 +1,12 @@
+import HeaderProps from "../types/header";
 import Button from "./Button"
 
-const Header = () => {
-
-  function openModal() {
-    // opens the modal
-  }
+const Header = ({ setActiveModal }: HeaderProps) => {
 
   return (
     <div className="header">
       <h2 className="H2Bold">BTC Carteiras</h2>
-      <Button size='base' background="azul" color="white" text="Adicionar Carteira" border={false} onClick={openModal} />
+      <Button size='base' background="azul" color="branco" text="Adicionar Carteira" border={false} onClick={() => setActiveModal('add')} type="button" />
     </div>
   )
 }

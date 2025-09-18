@@ -1,4 +1,4 @@
 {
   "/api/*": "/$1",
   "/users?email=:email&nome=:nome&sobrenome=:sobrenome": "/users/:email/:nome/:sobrenome"
-};
+}

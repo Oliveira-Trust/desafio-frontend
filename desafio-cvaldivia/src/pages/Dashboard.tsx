@@ -4,45 +4,71 @@ import Navbar from "../components/Navbar";
 import SearchBar from "../components/SearchBar";
 import Table from "../components/Table";
 // import Pagination from '../components/Pagination';
-import DeleteModal from '../components/Modal/deleteModal';
-import { userPagination } from '../types/user';
 
+import { userInterface, userPagination } from '../types/user';
+import { SearchQuery } from '../types/search';
+import AddModal from '../components/Modal/AddModal';
 import { UsersService } from '../services/users';
+import EditModal from '../components/Modal/EditModal';
+import DeleteModal from '../components/Modal/DeleteModal';
 
 
 const Dashboard = () => {
   const [users, setUsers] = React.useState<userPagination | null>(null);
   const [loading, setLoading] = React.useState(true);
-  // const[page, setPage] = React.useState<number>(1);
+  const [activeModal, setActiveModal] = React.useState<'add' | 'edit' | 'delete' | null>(null);
+  const [selectedUser, setSelectedUser] = React.useState<userInterface | null>(null)
+  const [page, setPage] = React.useState<number>(1)
+  const [submittedQuery, setSubmittedQuery] = React.useState<SearchQuery>({
+    nome: '',
+    sobrenome: '',
+    email: ''
+  });
 
   React.useEffect(() => {
-    async function fetchAllUsers () {
+    const fetchUsers = async () => {
+      setLoading(true);
+
       try {
-        const data: userPagination = await UsersService.getUsers();
+        const data: userPagination = await UsersService.getUsers(submittedQuery, page);
         setUsers(data);
-      } catch(e) {
-        console.error('Erro ao buscar usuarios', e);
+      } catch(error) {
+        console.error('Error searching users', error);
       } finally {
         setLoading(false);
       }
-    }
+    };
 
-    fetchAllUsers();
-  }, [])
+    fetchUsers();
+  }, [submittedQuery, page])
+
 
   
   { if (loading) return (<p>Carregando...</p>) }
   return (
-    <main className="dashboard">
-      <Navbar />
-      <div className="content">
-        <Header />
-        <SearchBar />
-        { users && users.data ? <Table users={users.data} /> : null }  
-      </div>
+    <>
+      <main className="dashboard">
+        <Navbar />
+        <div className="content">
+          <Header setActiveModal={setActiveModal} />
+          <SearchBar setSubmittedQuery={setSubmittedQuery} />
+          { users && users.data ? <Table users={users.data} setActiveModal={setActiveModal} setSelectedUser={setSelectedUser} /> : <h2 className='text-center font-semibold'>Estamos com problemas técnicos. Por favor, voltar mais tarde.</h2> }  
+        </div>
+      </main>
 
-      <DeleteModal />
-    </main>
+      <div className={activeModal !== null ? "modal-container" : ""}>
+        
+        <AddModal isOpen={activeModal === "add"} setActiveModal={setActiveModal} />
+
+        <EditModal isOpen={activeModal === "edit"} setActiveModal={setActiveModal} selectedUser={selectedUser} />
+
+        <DeleteModal isOpen={activeModal === "delete"} selectedUser={selectedUser} setActiveModal={setActiveModal} />
+      
+      </div>
+    </>
+  
+
+
   )
 }
 

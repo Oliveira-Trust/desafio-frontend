@@ -22,7 +22,7 @@ body {
   --color-cinza: #F5F6F8;
   --color-azul: #007BFF;
   --color-texto: #3A3A3A;
-  --color-vermelho: #E22899;
+  --color-vermelho: #E22849;
   --color-input: rgba(58, 58, 58, 0.2);
   --color-table: #F5F6F8;
   --color-line: #F1F1F2;
@@ -36,6 +36,19 @@ body {
 
   /* shadow */
   --shadow-dashboard: 0px 6px 18px -3px rgba(0,0,0,0.06);
+
+  /* animation */
+  --animate-fade-in-scale: fade-in-scale 0.3s ease-out;
+    @keyframes fade-in-scale {
+    0% {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
 
 }
 /* components */
@@ -72,10 +85,19 @@ body {
     @apply flex items-center justify-between;
   }
 
+  /* Button component */
+  .btn-large {
+    @apply w-5/6 m-2 text-lg;
+  }
+
   /* titles */
 
   .H2Bold {
     @apply font-bold text-texto text-[1.65rem];
+  }
+
+  .H3Bold {
+    @apply font-semibold text-texto text-[1.375rem];
   }
 
   .H4Bold {
@@ -87,8 +109,28 @@ body {
     @apply border-none h-0.5 m-[-1px] overflow-hidden p-0 absolute w-0.5 whitespace-nowrap
   }
 
+  .input-container {
+    @apply relative w-full py-1.5;
+  }
+
+  .input-label {
+    @apply absolute text-xs text-azul font-semibold left-[1.5%] top-[12.5%];
+  }
+
   .input {
-    @apply px-2 py-2.5 bg-white text-texto text-xs mx-1 rounded w-76 ring-1 ring-input;
+    @apply w-full px-2 py-2.5 bg-white text-texto text-sm mx-1 rounded ring-1 ring-input;
+  }
+
+  .input-padding {
+    @apply pb-1 pt-4
+  }
+
+  .input-error {
+    @apply text-vermelho font-semibold text-xs;
+  }
+
+  .currency-exchange {
+    @apply ms-4 text-xl font-bold grow-1 w-md;
   }
   /* search bar */
   .searchbar {
@@ -130,18 +172,29 @@ body {
   }
 
   .table-item.actions {
-    @apply flex items-center justify-end;
+    @apply flex items-center justify-end fill-texto;
   }
 
   /* modal */
 
+  .modal-container {
+    @apply h-screen w-full bg-[rgba(0,0,0,.5)] fixed top-0 left-0 z-50 flex justify-center items-center shadow-dashboard;
+  }
+
   .modal {
-    @apply py-4 px-8 bg-white shadow-dashboard;
+    @apply py-12 px-12 bg-white shadow-dashboard text-center w-2/3 rounded;
   }
 
   .modal-icon {
-    @apply text-vermelho;
+    @apply w-28 h-28 p-4 rounded-[50%]  border-3 border-vermelho mx-auto mb-6;
+}
+
+  .modal-p {
+    @apply text-texto text-[1rem];
+  }
+
+  .active .modal {
+    @apply animate-fade-in-scale;
   }
 
 }
-

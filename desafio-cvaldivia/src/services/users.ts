@@ -1,12 +1,28 @@
 import { userInterface, userPagination } from "../types/user";
+import { SearchQuery } from "../types/search";
 
-export const API_URL= 'http://localhost:3000'
+export const API_URL= 'http://localhost:3001'
 
 export class UsersService {
 
   // GET all users
-  static async getUsers(): Promise<userPagination> {
-    const url = `${API_URL}/users?_page=5&limit=10`;
+  static async getUsers(query: SearchQuery, page: number): Promise<userPagination> {
+    const params = new URLSearchParams();
+    
+    if (query.nome) {
+      params.append('nome', `${query.nome[0].toUpperCase()}${query.nome.slice(1)}`);
+    }
+
+    if (query.sobrenome) {
+      params.append('sobrenome', `${query.sobrenome[0].toUpperCase()}${query.sobrenome.slice(1)}`);
+    }
+
+    if (query.email) {
+      params.append('email', query.email);
+    }
+
+    const queryString = params.toString();
+    const url = `${API_URL}/users?_page=${page}&limit=10${queryString ? '&' + queryString : ''}`;
 
     try {
       const response = await fetch(url);
@@ -53,7 +69,7 @@ export class UsersService {
   }
 
   // PUT update a user - replace some fields
-  static async updateUser(id: number, userData: object): Promise<userInterface> {
+  static async updateUser(id: string, userData: object): Promise<userInterface> {
     const url = `${API_URL}/users/${id}`;
 
     const options = {
@@ -74,7 +90,7 @@ export class UsersService {
   }
 
   // DELETE delete a user
-  static async deleteUser(id: number): Promise<userInterface> {
+  static async deleteUser(id: string): Promise<userInterface> {
     const url = `${API_URL}/users/${id}`;
 
     const options = {

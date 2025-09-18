@@ -5,7 +5,9 @@
     { "path": "./tsconfig.node.json" }
   ],
   "compilerOptions": {
-    "types": ["vitest"]
+    "types": ["vitest"], 
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
   }
   // "compilerOptions": {
   //   "target": "ESNext",

@@ -6,5 +6,6 @@ export interface ButtonProps {
   color: keyof typeof textColors;
   border: boolean;
   text: string;
-  onClick: () => void;
+  type: string;
+  onClick?: () => void;
 }
