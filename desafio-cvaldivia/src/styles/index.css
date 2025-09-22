@@ -139,7 +139,7 @@ body {
   }
 
   .btn-search {
-    @apply flex items-center justify-evenly bg-white text-azul text-sm border border-azul px-3 py-1.5 rounded
+    @apply flex items-center justify-evenly bg-white text-azul text-sm border border-azul px-3 py-2.5 rounded
   }
 
   .btn-search > img {
@@ -240,5 +240,11 @@ body {
 
   .toast-text {
     @apply ms-3 text-sm font-normal;
+  }
+
+  /* Footer */
+
+  .footer { 
+    @apply text-textoLight text-center font-medium py-8 text-xs;
   }
 }

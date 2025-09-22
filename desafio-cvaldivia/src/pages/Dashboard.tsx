@@ -3,15 +3,17 @@ import Header from "../components/Header";
 import Navbar from "../components/Navbar";
 import SearchBar from "../components/SearchBar";
 import Table from "../components/Table";
-// import Pagination from '../components/Pagination';
+import Footer from '../components/Footer';
+import Pagination from '../components/Pagination';
+import AddModal from '../components/Modal/AddModal';
+import EditModal from '../components/Modal/EditModal';
+import DeleteModal from '../components/Modal/DeleteModal';
 
 import { userInterface, userPagination } from '../types/user';
 import { SearchQuery } from '../types/search';
-import AddModal from '../components/Modal/AddModal';
 import { UsersService } from '../services/users';
-import EditModal from '../components/Modal/EditModal';
-import DeleteModal from '../components/Modal/DeleteModal';
-import Pagination from '../components/Pagination';
+
+
 
 
 const Dashboard = () => {
@@ -68,6 +70,7 @@ const Dashboard = () => {
              <div className="w-full h-0.5 mt-8 mb-2 bg-table"></div>
              <Pagination totalPages={pages} currentPage={page} items={items} onPageChange={setPage} />
           </div>
+          <Footer />
         </div>
       </main>
 
