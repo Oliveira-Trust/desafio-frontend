@@ -20,8 +20,9 @@ body {
 @theme {
   /* colors */
   --color-cinza: #F5F6F8;
-  --color-azul: #007BFF;
+  --color-azul: #007AFF;
   --color-texto: #3A3A3A;
+  --color-textoLight: #999999;
   --color-vermelho: #E22849;
   --color-input: rgba(58, 58, 58, 0.2);
   --color-table: #F5F6F8;
@@ -146,7 +147,7 @@ body {
   }
 
   .board {
-    @apply py-8 px-4 bg-white rounded shadow-dashboard;
+    @apply pt-8 pb-4 px-4 bg-white rounded shadow-dashboard;
   }
 
   /* users table */
@@ -197,4 +198,47 @@ body {
     @apply animate-fade-in-scale;
   }
 
+  /* pagination component */
+
+  .pagination {
+    @apply flex justify-between items-center pt-2;
+  }
+
+  .pagination-text {
+    @apply text-textoLight text-sm;
+  }
+
+  .pagination-index {
+    @apply flex items-center space-x-1 text-textoLight text-sm;
+  }
+
+  .pagination-arrow {
+    @apply p-2 disabled:text-gray-400 disabled:cursor-not-allowed;
+  }
+
+  .pagination-icon {
+    @apply h-5 w-5 text-texto;
+  }
+
+  .pagination-btn {
+    @apply px-2 py-1 rounded flex items-center justify-items-center border
+  }
+
+  /* toast component */
+
+  .toast {
+    @apply flex items-center w-full max-w-xs p-4 mb-4 text-gray-500 bg-white rounded-lg shadow-sm dark:text-gray-400 dark:bg-gray-800;
+  }
+
+  .toast-icon {
+    @apply inline-flex items-center justify-center shrink-0 w-8 h-8 text-green-500 bg-green-100 rounded-lg dark:bg-green-800 dark:text-green-200;
+  }
+
+  .toast-btn {
+    @apply ms-auto -mx-1.5 -my-1.5 bg-white text-gray-400 hover:text-gray-900 rounded-lg focus:ring-2 focus:ring-gray-300 p-1.5 hover:bg-gray-100 inline-flex items-center justify-center h-8 w-8 dark:text-gray-500 dark:hover:text-white dark:bg-gray-800 dark:hover:bg-gray-700;
+  }
+
+  .toast-text {
+    @apply ms-3 text-sm font-normal;
+  }
 }

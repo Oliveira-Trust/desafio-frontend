@@ -23,9 +23,7 @@ const Table = ({users, setActiveModal, setSelectedUser}: TableProps) => {
   if (!users) return <p>Loading...</p>
 
   return (
-
-    <div className="board">
-
+    <>
       <div className="flex items-center justify-between">
         <h3 className="H4Bold">Carteiras</h3>
         <Button size='base' background="branco" color="azul" text="Exportar CSV" border={true} onClick={() => {}} type="button" />
@@ -58,10 +56,7 @@ const Table = ({users, setActiveModal, setSelectedUser}: TableProps) => {
           })}
         </tbody>
       </table>
-      
-      <div className="w-full h-0.5 my-8 bg-table"></div>
-
-    </div>
+    </>
 
 
   )

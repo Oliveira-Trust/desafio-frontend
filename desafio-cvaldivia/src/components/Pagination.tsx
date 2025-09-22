@@ -1,24 +1,35 @@
-import { PaginationProps } from "../types/pagination";
-import chevronRight from '../assets/chevron_right.svg';
-import chevronLeft from '../assets/chevron_left.svg';
+import { ReactComponent as ChevronLeft } from "../assets/chevron_left.svg"
+import { ReactComponent as ChevronRight } from "../assets/chevron_right.svg";
 import React from 'react';
 
-const Pagination = ({first, last, items, onPageChange}: PaginationProps) => {
+interface PaginationProps {
+  totalPages: number;
+  currentPage: number;
+  items: number;
+  onPageChange: (page: number) => void;
+}
+
+const Pagination = ({totalPages, currentPage, items, onPageChange}: PaginationProps) => {
+  const pages = Array.from({ length: totalPages}, (_, i) => i + 1);
 
   return (
     <div className="pagination">
-      <p className="pagination-amount">{items} registros</p>
-        <ul className="pagination-index">
-          <li></li>
-          {
-           Array.from({ length: last - first + 1 }, (_, i) => {
-            const page = first + i;
-            return (
-              <li key={page} onClick={() => onPageChange(page)} className={`page-item ${page === first ? 'bg-azul text-white' : 'bg-white text-azul'}`}>{page}</li>
-            )
-           })
-          }
-        </ul>
+      <p className="pagination-text">{items} registro(s)</p>
+      <div className="pagination-index">
+        <button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} className="pagination-arrow">
+          <ChevronLeft className="pagination-icon" />
+        </button>
+
+        { pages.map((page) => (
+          <button key={page} onClick={() => onPageChange(page)} className={`pagination-btn ${page === currentPage ? 'text-white bg-azul border-azul' : 'hover:bg-gray-200'}`}>
+            {page}
+          </button>
+        ))}
+
+        <button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages} className="pagination-arrow">
+          <ChevronRight className="pagination-icon" />
+        </button>
+      </div>
     </div>
   )
 }

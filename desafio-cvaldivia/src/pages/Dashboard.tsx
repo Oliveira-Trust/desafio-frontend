@@ -11,6 +11,7 @@ import AddModal from '../components/Modal/AddModal';
 import { UsersService } from '../services/users';
 import EditModal from '../components/Modal/EditModal';
 import DeleteModal from '../components/Modal/DeleteModal';
+import Pagination from '../components/Pagination';
 
 
 const Dashboard = () => {
@@ -24,7 +25,11 @@ const Dashboard = () => {
     sobrenome: '',
     email: ''
   });
+  const items = users?.items || 0;
+  const pages = users?.pages || 1;
+  const tableRef = React.useRef<HTMLDivElement>(null);
 
+  // Loads users from API
   React.useEffect(() => {
     const fetchUsers = async () => {
       setLoading(true);
@@ -42,17 +47,27 @@ const Dashboard = () => {
     fetchUsers();
   }, [submittedQuery, page])
 
+  // when page changes, scroll to table
+  React.useEffect(() => {
+    if(tableRef.current) {
+      tableRef.current.scrollIntoView({ behavior: 'smooth'});
+    }
+  }, [page])
 
   
   { if (loading) return (<p>Carregando...</p>) }
-  return (
+  if (users) return (
     <>
       <main className="dashboard">
         <Navbar />
         <div className="content">
           <Header setActiveModal={setActiveModal} />
           <SearchBar setSubmittedQuery={setSubmittedQuery} />
-          { users && users.data ? <Table users={users.data} setActiveModal={setActiveModal} setSelectedUser={setSelectedUser} /> : <h2 className='text-center font-semibold'>Estamos com problemas técnicos. Por favor, voltar mais tarde.</h2> }  
+          <div className="board" ref={tableRef}>
+            { users && users.data ? <Table users={users.data} setActiveModal={setActiveModal} setSelectedUser={setSelectedUser} /> : <h2 className='text-center font-semibold'>Estamos com problemas técnicos. Por favor, voltar mais tarde.</h2> }
+             <div className="w-full h-0.5 mt-8 mb-2 bg-table"></div>
+             <Pagination totalPages={pages} currentPage={page} items={items} onPageChange={setPage} />
+          </div>
         </div>
       </main>
 
