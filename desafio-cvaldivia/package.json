@@ -12,10 +12,12 @@
     "lint:fix": "npm run lint -- --fix",
     "format": "prettier --write",
     "format:check": "prettier --check",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "api": "json-server api/db.json"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",
+    "papaparse": "^5.5.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "tailwindcss": "^4.1.11"
@@ -25,6 +27,7 @@
     "@testing-library/jest-dom": "^6.7.0",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
+    "@types/papaparse": "^5.3.16",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^5.0.1",
