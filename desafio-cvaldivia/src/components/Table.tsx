@@ -1,9 +1,9 @@
 import Button from "./Button";
 import React from 'react';
-import { userInterface } from "../types/user";
-import { ReactComponent as Pencil } from '../assets/pencil.svg';
-import { ReactComponent as Bin } from '../assets/bin.svg';
+import { userInterface, userPagination } from "../types/user";
 import TableProps from "../types/table";
+import UserRow from "./UserRow";
+import { csvParser } from "../services/csvParser";
 
 // import { UsersService } from "../services/users";
 
@@ -20,13 +20,20 @@ const Table = ({users, setActiveModal, setSelectedUser}: TableProps) => {
     setSelectedUser(user);
   }
 
+  function handleCSV(data: userInterface[]) {
+    const parser = new csvParser();
+    if (users) {
+       parser.downloadCSV(users, 'users-file.csv');
+    }
+  }
+
   if (!users) return <p>Loading...</p>
 
   return (
     <>
       <div className="flex items-center justify-between">
         <h3 className="H4Bold">Carteiras</h3>
-        <Button size='base' background="branco" color="azul" text="Exportar CSV" border={true} onClick={() => {}} type="button" />
+        <Button size='base' background="branco" color="azul" text="Exportar CSV" border={true} onClick={() => handleCSV(users)} type="button" />
       </div>
 
       <table className="table">
@@ -42,16 +49,7 @@ const Table = ({users, setActiveModal, setSelectedUser}: TableProps) => {
         <tbody>
           {users.map((user) => {
             return (
-               <tr className={Number.parseInt(user.id) % 2 == 0 ? 'bg-table' : 'bg-white'} key={user.id}>
-                <td className="table-item p-2">{user.nome}</td>
-                <td className="table-item">{user.sobrenome}</td>
-                <td className="table-item">{user.email}</td>
-                <td className="table-item">{user.valor_carteira}</td>
-                <td className="table-item actions">
-                  <Pencil onClick={() => handleEdit(user)} />
-                  <Bin onClick={() => handleDelete(user)} />
-                </td>
-              </tr>
+              <UserRow user={user} key={`userRow-${user.id}`} />
             )
           })}
         </tbody>
