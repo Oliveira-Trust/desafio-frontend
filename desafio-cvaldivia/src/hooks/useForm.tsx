@@ -20,7 +20,7 @@ const validations: Validation = {
   }
 };
 
-const useForm = (type: string, defaultValue = '') => {
+const useForm = (type: string, defaultValue: string = '') => {
   const [value, setValue] = React.useState(defaultValue);
   const [error, setError] = React.useState<string | null>(null);
 

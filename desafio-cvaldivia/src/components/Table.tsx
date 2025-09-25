@@ -7,18 +7,7 @@ import { csvParser } from "../services/csvParser";
 
 // import { UsersService } from "../services/users";
 
-const Table = ({users, setActiveModal, setSelectedUser}: TableProps) => {
-  
-
-  function handleEdit(user: userInterface) {
-    setActiveModal("edit");
-    setSelectedUser(user);
-  }
-
-  function handleDelete(user: userInterface) {
-    setActiveModal("delete");
-    setSelectedUser(user);
-  }
+const Table = ({ users, setActiveModal, setSelectedUser}: TableProps) => {
 
   function handleCSV(data: userInterface[]) {
     const parser = new csvParser();
@@ -49,7 +38,7 @@ const Table = ({users, setActiveModal, setSelectedUser}: TableProps) => {
         <tbody>
           {users.map((user) => {
             return (
-              <UserRow user={user} key={`userRow-${user.id}`} />
+              <UserRow user={user} key={`userRow-${user.id}`} setActiveModal={setActiveModal} setSelectedUser={setSelectedUser} />
             )
           })}
         </tbody>
