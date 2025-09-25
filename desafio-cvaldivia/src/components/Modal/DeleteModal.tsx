@@ -6,16 +6,10 @@ import { DeleteModalProps } from '../../types/modal';
 
 const DeleteModal = ({ isOpen, setActiveModal, selectedUser, onDeleteUser }: DeleteModalProps) => {
 
-  // async function handleDelete() {
-  //   if (selectedUser) {
-  //     await UsersService.deleteUser(selectedUser.id);
-  //     setActiveModal(null);
-  //   }
-  
-  // }
-
   // if (!selectedUser) return (<p>Usuário não encontrado</p>);
-  return (  
+
+  
+  if (selectedUser) return (  
     <div className={`modal ${isOpen ? "" : "hidden"}`}>
       <Delete className="modal-icon" />
       <h3 className="H3Bold">Excluir carteira</h3>

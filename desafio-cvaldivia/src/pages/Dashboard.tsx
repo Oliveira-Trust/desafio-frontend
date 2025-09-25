@@ -12,6 +12,7 @@ import DeleteModal from '../components/Modal/DeleteModal';
 import { userInterface, userPagination } from '../types/user';
 import { SearchQuery } from '../types/search';
 import { UsersService } from '../services/users';
+import { Toast } from '../types/toast';
 import ToastSuccess from '../components/Toast/ToastSuccess';
 import ToastWarning from '../components/Toast/ToastWarning';
 
@@ -22,7 +23,7 @@ const Dashboard = () => {
   const [activeModal, setActiveModal] = React.useState<'add' | 'edit' | 'delete' | null>(null);
   const [selectedUser, setSelectedUser] = React.useState<userInterface | null>(null);
   const [page, setPage] = React.useState<number>(1);
-  const [toast, setToast] = React.useState({ show: false, message: '', status: 0});
+  const [toast, setToast] = React.useState<Toast>({ show: false, message: '', status: 0});
   const [submittedQuery, setSubmittedQuery] = React.useState<SearchQuery>({
     nome: '',
     sobrenome: '',
@@ -118,6 +119,8 @@ const Dashboard = () => {
       setActiveModal(null);
     } catch(error) {
       setToast({ show: true, message: 'Erro: usuário não apagado.', status: 400});
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -137,13 +140,14 @@ const Dashboard = () => {
           </div>
           <Footer />
         </div>
+      
       </main>
 
       <>
         {toast.show && (
           toast.status === 200
-          ? <ToastSuccess message={toast.message} />
-          : <ToastWarning message={toast.message} />
+          ? <ToastSuccess message={toast.message} setToast={setToast} />
+          : <ToastWarning message={toast.message} setToast={setToast} />
 )}
       </>
 

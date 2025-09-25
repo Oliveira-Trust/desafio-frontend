@@ -47,21 +47,21 @@ Projeto front end React + Typescript para gerencimanento de usuários apresentan
  ## Estrutura do Projeto
  
  ```
- ├── api/                # Mock API data and routes
+ ├── api/                # Mock API e rotas
  ├── public/             # Static assets
  ├── src/
- │   ├── assets/         # SVGs and images
- │   ├── components/     # UI components
+ │   ├── assets/         # SVGs e imagens
+ │   ├── components/     # Componentes UI
  │   ├── hooks/          # Custom hooks
- │   ├── pages/          # Main views
- │   ├── services/       # API logic
+ │   ├── pages/          # Views
+ │   ├── services/       # Lógica API
  │   ├── styles/         # CSS
- │   ├── tests/          # Unit/integration tests
+ │   ├── tests/          # Testes unitários
  │   └── types/          # TypeScript types
- ├── Dockerfile          # Container setup (if used)
- ├── package.json        # Project metadata and scripts
- ├── vite.config.ts      # Vite configuration
- └── README.md           # Project documentation
+ ├── Dockerfile          # Container setup
+ ├── package.json        # Scripts e metadados
+ ├── vite.config.ts      # Configuração Vite
+ └── README.md           # Documentação
  ```
  
  ## Arquitetura

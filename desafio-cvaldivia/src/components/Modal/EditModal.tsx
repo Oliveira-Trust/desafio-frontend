@@ -19,7 +19,8 @@ const EditModal = ( { isOpen, setActiveModal, selectedUser, onEditUser }: EditMo
     email.setValue(selectedUser.email || "");
     valor_compra.setValue(selectedUser.valor_carteira ? selectedUser.valor_carteira.toString() : "");
   }
-}, [selectedUser, isOpen, nome, sobrenome, email, valor_compra]);
+// eslint-disable-next-line react-hooks/exhaustive-deps
+}, [selectedUser, isOpen]);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

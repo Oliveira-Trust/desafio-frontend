@@ -1,6 +1,6 @@
 import { ToastProps } from "../../types/toast";
 
-const ToastSucess = ({message}: ToastProps) => {
+const ToastSucess = ({message, setToast}: ToastProps) => {
   return (
     <div className="toast" role="alert">
       <div className="toast-icon">
@@ -9,9 +9,10 @@ const ToastSucess = ({message}: ToastProps) => {
         </svg>
         <span className="sr-only">Check icon</span>
       </div>
-      <p>{message}</p>
-      <div className="toast-text">Item moved successfully.</div>
-        <button type="button" className="toast-btn" data-dismiss-target="#toast-success" aria-label="Close">
+      
+      <div className="toast-text">{message}</div>
+
+        <button type="button" className="toast-btn" data-dismiss-target="#toast-success" aria-label="Close" onClick={() => setToast({ show: false, message: '', status: 0})}>
           <span className="sr-only">Close</span>
 
           <svg className="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
