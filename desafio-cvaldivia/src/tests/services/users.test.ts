@@ -16,9 +16,9 @@ describe('Users Service', () => {
     // @ts-expect-error(500)
     fetch.mockResolvedValueOnce({ json: () => Promise.resolve(mockUser)});
 
-    const result = await UsersService.getUsers();
+    const result = await UsersService.getUsers({nome: '', sobrenome: '', email: ''}, 1);
 
-    expect(fetch).toHaveBeenCalledWith('http://localhost:3000/users?_page=5&limit=10');
+    expect(fetch).toHaveBeenCalledWith('https://my-json-server.typicode.com/cvaldivia83/users_api_json/data/');
     expect(result).toEqual(mockUser);
   });
 
@@ -28,7 +28,7 @@ describe('Users Service', () => {
 
     const result = await UsersService.getUser(1);
 
-    expect(fetch).toHaveBeenCalledWith('http://localhost:3000/users/1');
+    expect(fetch).toHaveBeenCalledWith('https://my-json-server.typicode.com/cvaldivia83/users_api_json/data/1');
     expect(result).toEqual(mockUser);
   });
 
@@ -40,7 +40,7 @@ describe('Users Service', () => {
     const result = await UsersService.createUser(userData);
 
     expect(fetch).toHaveBeenCalledWith(
-      'http://localhost:3000/users',
+      'https://my-json-server.typicode.com/cvaldivia83/users_api_json/data/',
       expect.objectContaining({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -55,10 +55,10 @@ describe('Users Service', () => {
     fetch.mockResolvedValueOnce({ json: () => Promise.resolve(mockUser)});
 
     const userData = { nome: 'Joao' };
-    const result = await UsersService.updateUser(1, userData);
+    const result = await UsersService.updateUser("1", userData);
 
     expect(fetch).toHaveBeenCalledWith(
-      'http://localhost:3000/users/1',
+      'https://my-json-server.typicode.com/cvaldivia83/users_api_json/data/1',
       expect.objectContaining({
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -72,9 +72,9 @@ describe('Users Service', () => {
     // @ts-expect-error(500)
     fetch.mockResolvedValueOnce({ json: () => Promise.resolve(mockUser)});
 
-    const result = await UsersService.deleteUser(1);
+    const result = await UsersService.deleteUser("1");
     expect(fetch).toHaveBeenCalledWith(
-      'http://localhost:3000/users/1',
+      'https://my-json-server.typicode.com/cvaldivia83/users_api_json/data/1',
       expect.objectContaining({
         method: 'DELETE'
       })

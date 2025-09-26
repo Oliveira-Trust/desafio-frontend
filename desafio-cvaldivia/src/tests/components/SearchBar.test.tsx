@@ -1,4 +1,4 @@
-import { describe, it , expect } from 'vitest';
+import { describe, it , expect, vi } from 'vitest';
 import { render, screen } from "@testing-library/react"
 import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
@@ -6,7 +6,7 @@ import SearchBar from '../../components/SearchBar';
 
 describe('SearchBar component', () => {
   it('renders inputs correctly with placeholders', () => {
-    render(<SearchBar />)
+    render(<SearchBar setSubmittedQuery={vi.fn()} />)
 
     const nome = screen.getByPlaceholderText(/^Nome/i);
     const sobrenome = screen.getByPlaceholderText(/^Sobrenome/i);
@@ -18,14 +18,14 @@ describe('SearchBar component', () => {
   })
 
   it('renders button with search text', () => {
-    render(<SearchBar />)
+    render(<SearchBar setSubmittedQuery={vi.fn()} />)
 
     expect(screen.getByRole('button', { name: /Buscar/i })).toBeInTheDocument();
   })
 
   it('allows users to type into the inputs', async () => {
     const user = userEvent.setup();
-    render(<SearchBar />)
+    render(<SearchBar setSubmittedQuery={vi.fn()} />)
 
     const nome = screen.getByPlaceholderText(/^Nome/i) as HTMLInputElement
     const sobrenome = screen.getByPlaceholderText(/^Sobrenome/i) as HTMLInputElement

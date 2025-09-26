@@ -1,12 +1,14 @@
-import { userInterface, userPagination } from "../types/user";
+import { userInterface } from "../types/user";
 import { SearchQuery } from "../types/search";
 
-export const API_URL= 'http://localhost:3001'
+// export const API_URL= 'http://localhost:3001'
+
+export const API_URL = 'https://my-json-server.typicode.com/cvaldivia83/users_api_json/data/'
 
 export class UsersService {
 
   // GET all users
-  static async getUsers(query: SearchQuery, page: number): Promise<userPagination> {
+  static async getUsers(query: SearchQuery, page: number): Promise<userInterface[]> {
     const params = new URLSearchParams();
     
     if (query.nome) {
@@ -22,7 +24,7 @@ export class UsersService {
     }
 
     const queryString = params.toString();
-    const url = `${API_URL}/users?_page=${page}&limit=10${queryString ? '&' + queryString : ''}`;
+    const url = `${API_URL}${queryString && '?'}${queryString ? '&' + queryString : ''}`;
 
     try {
       const response = await fetch(url);
@@ -36,7 +38,7 @@ export class UsersService {
   // GET a single user
 
   static async getUser(id: number): Promise<userInterface> {
-    const url = `${API_URL}/users/${id}`;
+    const url = `${API_URL}${id}`;
 
     try {
       const response = await fetch(url);
@@ -49,7 +51,7 @@ export class UsersService {
 
   // POST create a new user
   static async createUser(userData: object): Promise<userInterface> {
-    const url = `${API_URL}/users`;
+    const url = `${API_URL}`;
 
     const options = {
       method: 'POST',
@@ -70,7 +72,7 @@ export class UsersService {
 
   // PUT update a user - replace some fields
   static async updateUser(id: string, userData: object): Promise<userInterface> {
-    const url = `${API_URL}/users/${id}`;
+    const url = `${API_URL}${id}`;
 
     const options = {
       method: 'PATCH', 
@@ -91,7 +93,7 @@ export class UsersService {
 
   // DELETE delete a user
   static async deleteUser(id: string): Promise<userInterface> {
-    const url = `${API_URL}/users/${id}`;
+    const url = `${API_URL}${id}`;
 
     const options = {
       method: 'DELETE',
@@ -107,13 +109,4 @@ export class UsersService {
   }
 }
 
-
-export function GET_USER() {
-  return {
-    url: `${API_URL}${'users'}`,
-    options: {
-      method: 'GET'
-    }
-  }
-}
 

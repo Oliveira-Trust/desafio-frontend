@@ -54,7 +54,7 @@ const AddModal = ({ isOpen, setActiveModal, onAddUser }: ModalProps) => {
   }
 
   return (
-      <div className={`modal ${isOpen ? "" : "hidden"}`}>
+      <div className={`modal ${isOpen ? "" : "hidden"}`} data-testid="add-user-modal">
         <h3 className="H3Bold text-left">Adicionar carteira</h3>
         <form className="mt-8" onSubmit={handleSubmit} method="POST">
           <Input id="nome" placeholder="Nome" label="Nome" type="text" value={nome.value} onChange={nome.onChange} error={nome.error} onBlur={nome.onBlur} ref={firstInput} />
@@ -65,7 +65,7 @@ const AddModal = ({ isOpen, setActiveModal, onAddUser }: ModalProps) => {
             <p className="currency-exchange">{ btcValue ? `BTC ${btcValue.toFixed(5)}` : 'BTC 0.00000'}</p>
           </div>
           <div className="flex items-center justify-end mt-8">
-            <Button size="base" text="Cancelar" color="azul" background="branco" onClick={() => setActiveModal(null)} border={false} type="button" />
+            <Button size="base" text="Cancelar" color="azul" background="branco" onClick={() => setActiveModal(null)} border={false} type="button" data-testid="add-modal-cancel-btn" />
             <Button size="base" text="Adicionar" color="branco" background="azul" border={false} type="submit" />
           </div>
         </form>

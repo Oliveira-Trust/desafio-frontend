@@ -8,8 +8,9 @@ import Pagination from '../components/Pagination';
 import AddModal from '../components/Modal/AddModal';
 import EditModal from '../components/Modal/EditModal';
 import DeleteModal from '../components/Modal/DeleteModal';
+import Loading from '../components/Loading';
 
-import { userInterface, userPagination } from '../types/user';
+import { userInterface } from '../types/user';
 import { SearchQuery } from '../types/search';
 import { UsersService } from '../services/users';
 import { Toast } from '../types/toast';
@@ -18,20 +19,26 @@ import ToastWarning from '../components/Toast/ToastWarning';
 
 
 const Dashboard = () => {
-  const [users, setUsers] = React.useState<userPagination | null>(null);
+  const [users, setUsers] = React.useState<userInterface[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [activeModal, setActiveModal] = React.useState<'add' | 'edit' | 'delete' | null>(null);
   const [selectedUser, setSelectedUser] = React.useState<userInterface | null>(null);
-  const [page, setPage] = React.useState<number>(1);
   const [toast, setToast] = React.useState<Toast>({ show: false, message: '', status: 0});
   const [submittedQuery, setSubmittedQuery] = React.useState<SearchQuery>({
     nome: '',
     sobrenome: '',
     email: ''
   });
-  const items = users?.items || 0;
-  const pages = users?.pages || 1;
+  const [page, setPage] = React.useState<number>(1);
+  const items_per_page = 10;
+  // const items = users?.items || 0;
+  const items = users.length;
+  // const pages = users?.pages || 1;
+  const pages = Math.ceil(items / items_per_page)
+
+  const paginatedUsers = users.slice((page - 1) * items_per_page, page * items_per_page);
   const tableRef = React.useRef<HTMLDivElement>(null);
+
 
   // Loads users from API
   React.useEffect(() => {
@@ -39,7 +46,7 @@ const Dashboard = () => {
       setLoading(true);
 
       try {
-        const data: userPagination = await UsersService.getUsers(submittedQuery, page);
+        const data: userInterface[] = await UsersService.getUsers(submittedQuery, page);
         setUsers(data);
       } catch(error) {
         console.error('Error searching users', error);
@@ -63,13 +70,8 @@ const Dashboard = () => {
     setLoading(true);
     try {
       const newUser = await UsersService.createUser(formData);
-      setUsers((prevUsers) => {
-        if (!prevUsers) return null;
-        return {
-          ...prevUsers,
-          data: [{...newUser, isNew: true}, ...prevUsers.data]
-        };
-      });
+
+      setUsers((prevUsers) => [{ ...newUser, isNew: true }, ...prevUsers]);
       setToast({ show: true, message: 'Usuário adicionado com sucesso.', status: 200 });
       setActiveModal(null);
     } catch (error) {
@@ -83,17 +85,9 @@ const Dashboard = () => {
    
     setLoading(true);
     try {
-      const editedUser = await UsersService.updateUser(userId, updatedUser)
-      setUsers(prevUsers => {
-        if (!prevUsers) return null;
-
-        const updatedData = prevUsers.data.map(user => user.id === userId ? {...user, ...editedUser } : user);
-
-        return {
-          ...prevUsers,
-          data: updatedData
-        }
-      })
+      const editedUser = await UsersService.updateUser(userId, updatedUser);
+  
+      setUsers(prevUsers => prevUsers.map(user => user.id === userId ? { ...user, ...editedUser } : user));
       setToast({ show: true, message: 'Usuário atualizado com sucesso.', status: 200 });
       setActiveModal(null);
     } catch(error) {
@@ -106,15 +100,8 @@ const Dashboard = () => {
   const handleDeleteUser = async (userId: string) => {
     setLoading(true);
     try {
-      const deletedUser = await UsersService.deleteUser(userId);
-      setUsers(prevUsers => {
-        if (!prevUsers) return null;
-
-        return {
-         ...prevUsers,
-         data: prevUsers.data.filter(user => user.id !== userId)
-        }
-      })
+      await UsersService.deleteUser(userId);
+      setUsers(prevUsers => prevUsers.filter(user => user.id !== userId));
       setToast({ show: true, message: 'Usuário deletado com sucesso', status: 200 });
       setActiveModal(null);
     } catch(error) {
@@ -125,7 +112,7 @@ const Dashboard = () => {
   }
 
   
-  { if (loading) return (<p>Carregando...</p>) }
+  { if (loading) return (<Loading />) }
   if (users) return (
     <>
       <main className="dashboard">
@@ -134,22 +121,24 @@ const Dashboard = () => {
           <Header setActiveModal={setActiveModal} />
           <SearchBar setSubmittedQuery={setSubmittedQuery} />
           <div className="board" ref={tableRef}>
-            { users && users.data ? <Table users={users.data} setActiveModal={setActiveModal} setSelectedUser={setSelectedUser} /> : <h2 className='text-center font-semibold'>Estamos com problemas técnicos. Por favor, voltar mais tarde.</h2> }
+            { users ? <Table users={paginatedUsers} setActiveModal={setActiveModal} setSelectedUser={setSelectedUser} /> : <h2 className='text-center font-semibold'>Estamos com problemas técnicos. Por favor, voltar mais tarde.</h2> }
              <div className="w-full h-0.5 mt-8 mb-2 bg-table"></div>
              <Pagination totalPages={pages} currentPage={page} items={items} onPageChange={setPage} />
           </div>
           <Footer />
+
+          <div className="toast-container">
+            {toast.show && (
+              toast.status === 200
+              ? <ToastSuccess message={toast.message} setToast={setToast} />
+              : <ToastWarning message={toast.message} setToast={setToast} />
+            )}
+          </div>
         </div>
       
       </main>
 
-      <>
-        {toast.show && (
-          toast.status === 200
-          ? <ToastSuccess message={toast.message} setToast={setToast} />
-          : <ToastWarning message={toast.message} setToast={setToast} />
-)}
-      </>
+      
 
       <div className={activeModal !== null ? "modal-container" : ""}>
         

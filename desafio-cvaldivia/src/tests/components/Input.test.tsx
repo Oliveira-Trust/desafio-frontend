@@ -22,7 +22,7 @@ describe('Input component', () => {
 
     const label = screen.getByText('E-mail');
 
-    expect(label).toHaveClass('visually hidden');
+    expect(label).toHaveClass('visually-hidden');
   })
 
   it('calls onChange when typing', () => {

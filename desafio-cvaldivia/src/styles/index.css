@@ -226,8 +226,12 @@ body {
 
   /* toast component */
 
+  .toast-container {
+    @apply absolute h-px;
+  }
+
   .toast {
-    @apply flex items-center w-full max-w-xs p-4 mb-4 text-gray-500 bg-white rounded-lg shadow-sm dark:text-gray-400 dark:bg-gray-800;
+    @apply flex items-center w-full max-w-xs p-4 text-gray-500 bg-white rounded-lg shadow-sm dark:text-gray-400 dark:bg-gray-800 relative inset-x-180 -inset-y-12;
   }
 
   .toast-icon {

@@ -1,35 +1,4 @@
-// {
-//   "compilerOptions": {
 
-//     // "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
-//     "target": "ESNext",
-//     "useDefineForClassFields": true,
-//     "lib": ["ESNext", "DOM", "DOM.Iterable"],
-//     "module": "ESNext",
-//     "composite": true,
-//     "stric": true,
-//     "esModuleInterop": true,
-//     "skipLibCheck": true,
-//     "forceConsistentCasingInFileNames": true,
-//     "noEmit": true,
-
-//     /* Bundler mode */
-//     "moduleResolution": "bundler",
-//     "allowImportingTsExtensions": true,
-//     "verbatimModuleSyntax": true,
-//     "moduleDetection": "force",
-//     "jsx": "react-jsx",
-
-//     /* Linting */
-//     "strict": true,
-//     "noUnusedLocals": true,
-//     "noUnusedParameters": true,
-//     "erasableSyntaxOnly": true,
-//     "noFallthroughCasesInSwitch": true,
-//     "noUncheckedSideEffectImports": true
-//   },
-//   "include": ["src"]
-// }
 {
   "compilerOptions": {
     "target": "ESNext",
@@ -41,7 +10,8 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "noEmit": true
+    "noEmit": true,
+    "types": ["vitest/globals", "vitest", "node"]
   },
   "include": ["src"]
 }

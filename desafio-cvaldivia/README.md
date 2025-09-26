@@ -15,21 +15,16 @@ Projeto front end React + Typescript para gerencimanento de usuários apresentan
  
  ## Setup
  
- 1. **Clone the repository:**
+ 1. **Clone o repositório:**
    ```sh
    git clone <your-repo-url>
    cd desafio-cvaldivia
    ```
- 2. **Install dependencies:**
+ 2. **Instale as dependências:**
    ```sh
    npm install
    ```
- 3. **Start the mock API server:**
-   ```sh
-   npm run api
-   # or use json-server directly if configured
-   ```
- 4. **Start the development server:**
+ 3. **Inicie o servidor:**
    ```sh
    npm run dev
    ```

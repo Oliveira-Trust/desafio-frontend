@@ -13,7 +13,7 @@ const Pagination = ({totalPages, currentPage, items, onPageChange}: PaginationPr
   const pages = Array.from({ length: totalPages}, (_, i) => i + 1);
 
   return (
-    <div className="pagination">
+    <div className="pagination" data-testid="pagination">
       <p className="pagination-text">{items} registro(s)</p>
       <div className="pagination-index">
         <button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} className="pagination-arrow">
